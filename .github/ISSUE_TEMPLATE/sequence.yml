@@ -1,0 +1,17 @@
+name: Sequence report
+description: Share a reproducible filename or range problem
+title: "[Sequence] "
+body:
+  - type: textarea
+    id: input
+    attributes:
+      label: Pattern, range and example filenames
+      description: Use invented filenames and byte sizes. Include the CLI command or browser version.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed result
+    validations:
+      required: true

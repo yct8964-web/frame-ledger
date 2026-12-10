@@ -1,0 +1,11 @@
+{
+  "name": "lostframe-frame-ledger",
+  "version": "1.0.0",
+  "description": "Inspect a render sequence and export missing or empty frames for Blender and video pipelines",
+  "private": true,
+  "type": "module",
+  "bin": { "frame-ledger": "./bin/frame-ledger.mjs" },
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test" },
+  "license": "MIT"
+}

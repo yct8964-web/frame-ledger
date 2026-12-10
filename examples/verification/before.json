@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "pattern": "gate_####.png",
+  "start": 1001,
+  "end": 1006,
+  "status": "needs_repair",
+  "counts": {
+    "expected": 6,
+    "present": 2,
+    "missing": 3,
+    "empty": 1
+  },
+  "missing": [
+    [
+      1002,
+      1002
+    ],
+    [
+      1004,
+      1004
+    ],
+    [
+      1006,
+      1006
+    ]
+  ],
+  "empty": [
+    [
+      1003,
+      1003
+    ]
+  ],
+  "repair": [
+    [
+      1002,
+      1004
+    ],
+    [
+      1006,
+      1006
+    ]
+  ],
+  "blenderFrames": "1002..1004,1006"
+}

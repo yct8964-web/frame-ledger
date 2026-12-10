@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Check a render sequence for missing frames and empty placeholders. Export Blender frame ranges and JSON in your browser.">
+  <meta name="theme-color" content="#171717">
+  <link rel="icon" href="icon.png" type="image/png"><title>Frame Ledger — LOST FRAME</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="mast"><a href="https://github.com/yct8964-web">LOST FRAME</a><nav><a id="docs" href="https://github.com/yct8964-web/frame-ledger">GitHub</a><button id="language" type="button">中文</button></nav></header>
+<main>
+  <section class="hero"><div><h1>Frame Ledger</h1><p data-copy="intro">Find the gaps in a render before it reaches the edit.</p></div>
+    <figure><img src="gate.jpg" width="960" height="540" alt="" fetchpriority="high"><figcaption data-copy="caption">Gate study / frame 1005</figcaption></figure>
+  </section>
+  <section class="desk" aria-labelledby="inspect-heading">
+    <div class="inputs"><h2 id="inspect-heading" data-copy="source">Inspect a sequence</h2>
+      <div class="file-actions"><label class="picker"><span data-copy="pick">Open folder</span><input id="files" type="file" webkitdirectory multiple aria-label="Open folder"></label><button id="demo" data-copy="example">Load example</button></div>
+      <p id="source-name"></p>
+      <label for="pattern" data-copy="pattern">Filename pattern</label><input id="pattern" value="gate_####.png" spellcheck="false">
+      <div class="bounds"><div><label for="start" data-copy="start">First frame</label><input id="start" inputmode="numeric" value="1001"></div><div><label for="end" data-copy="end">Last frame</label><input id="end" inputmode="numeric" value="1024"></div></div>
+      <p class="note" data-copy="privacy">Only names and sizes are read, inside this browser. Subfolders are skipped.</p>
+    </div>
+    <div class="result"><div class="result-head"><h2 data-copy="inspection">Inspection</h2><span id="range"></span></div>
+      <p id="error" role="alert" hidden></p>
+      <div id="report">
+        <p class="verdict" id="verdict" role="status"></p>
+        <div id="strip" aria-hidden="true"></div><p class="legend"><span class="present" data-copy="present">Present</span><span class="missing" data-copy="missing">Missing</span><span class="empty" data-copy="empty">Zero bytes</span></p>
+        <dl><div><dt data-copy="missing">Missing</dt><dd id="missing"></dd></div><div><dt data-copy="empty">Zero bytes</dt><dd id="empty"></dd></div></dl>
+        <label for="frames" data-copy="argument">Blender frame argument (-f)</label>
+        <div class="argument"><input id="frames" readonly spellcheck="false"><button id="copy" data-copy="copy">Copy</button></div>
+        <button id="save" class="download" data-copy="save">Download JSON</button><span id="copied" role="status"></span>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><a href="https://lostframe.site">lostframe.site</a><a href="https://github.com/yct8964-web/frame-ledger/issues/new?template=sequence.yml" data-copy="feedback">Report a sequence problem</a></footer>
+<script src="app.mjs" type="module"></script>
+</body></html>
