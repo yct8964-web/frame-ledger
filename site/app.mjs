@@ -1,3 +1,4 @@
+import { readDirectorySelection } from "./directory.mjs";
 import { inspectSequence, rangeText, sequenceSpec } from "./sequence.mjs";
 import { sample, sampleFiles } from "./example.mjs";
 
@@ -11,7 +12,7 @@ const labels = {
     inspection: "Inspection", present: "Present", missing: "Missing", empty: "Zero bytes", argument: "Blender frame argument (-f)",
     copy: "Copy", save: "Download JSON", feedback: "Report a sequence problem", demo: "Example / interrupted render",
     none: "None", ready: "All frames present", repair: n => n + (n === 1 ? " frame to repair" : " frames to repair"),
-    copied: "Copied", select: "Select and copy the frame list.", folder: "Folder", invalid: "Check the pattern and frame range.",
+    copied: "Copied", select: "Select and copy the frame list.", folder: "Folder", emptyFolder: "Selected folder / no files", pickedFiles: "Selected files", invalid: "Check the pattern and frame range.",
   },
   zh: {
     intro: "在序列交给剪辑之前，找出漏掉的帧。", caption: "光门习作 / 第 1005 帧",
@@ -20,7 +21,7 @@ const labels = {
     inspection: "检查结果", present: "已存在", missing: "缺失", empty: "零字节", argument: "Blender 补帧参数 (-f)",
     copy: "复制", save: "下载 JSON", feedback: "报告序列问题", demo: "示例 / 中断的渲染",
     none: "无", ready: "每帧均有非空文件", repair: n => n + " 帧需要补渲",
-    copied: "已复制", select: "请选中并复制帧范围。", folder: "目录", invalid: "请检查文件名格式和帧范围。",
+    copied: "已复制", select: "请选中并复制帧范围。", folder: "目录", emptyFolder: "所选目录 / 没有文件", pickedFiles: "已选文件", invalid: "请检查文件名格式和帧范围。",
   },
 };
 let lang = new URL(location.href).searchParams.get("lang") === "zh" ? "zh" : "en";
@@ -46,7 +47,12 @@ function drawStrip(r) {
 }
 function run() {
   const t = labels[lang];
-  byId("source-name").textContent = folder === null ? t.demo : t.folder + " / " + folder;
+  let sourceLabel = t.demo;
+  if (folder !== null) {
+    if (folder) sourceLabel = t.folder + " / " + folder;
+    else sourceLabel = files.length ? t.pickedFiles : t.emptyFolder;
+  }
+  byId("source-name").textContent = sourceLabel;
   byId("copied").textContent = "";
   try {
     const spec = sequenceSpec(...controls.map(id => byId(id).value));
@@ -84,10 +90,9 @@ byId("language").onclick = () => {
   translate();
 };
 byId("files").onchange = event => {
-  const chosen = Array.from(event.target.files);
-  if (!chosen.length) return;
-  folder = chosen[0].webkitRelativePath?.split("/")[0] || labels[lang].pick;
-  files = chosen.filter(f => !f.webkitRelativePath || f.webkitRelativePath.split("/").length === 2);
+  const selected = readDirectorySelection(event.target.files);
+  folder = selected.name;
+  files = selected.files;
   run();
 };
 byId("demo").onclick = () => {
