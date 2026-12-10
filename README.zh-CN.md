@@ -10,6 +10,8 @@
 
 **网页。** 打开在线体验，内置示例共 24 帧，1010–1012 缺失，1018 为零字节。点击「选择文件夹」，填入文件名格式和起止帧，结果随输入更新。「复制」取得 Blender 参数，「下载 JSON」保存完整记录。浏览器在本机读取文件名和大小，只处理所选目录的直属文件。
 
+也可以下载[六帧 Blender 样片](https://github.com/yct8964-web/frame-ledger/releases/download/v1.0.0/frame-ledger-gate-sample.zip)并解压。选择 `interrupted` 文件夹，使用 `gate_####.png` 和 1001–1006 帧段。然后选择 `recovered` 目录，比较补渲前后的结果。
+
 **命令行。** 安装 Node.js 22 或更高版本，克隆后即可运行。示例无需安装项目依赖。
 
 ```sh

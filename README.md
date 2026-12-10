@@ -10,6 +10,8 @@ Before a sequence goes to editorial, check that every expected frame has a non-e
 
 **In a browser.** Open the inspector. The example expects 24 frames. Frames 1010–1012 are missing and frame 1018 is empty. Choose **Open folder**, enter your filename pattern and set the first and last expected frame. The strip updates as you type. Use **Copy** for the Blender list or **Download JSON** for the full report. The page reads names and sizes locally. Only the selected folder's direct children enter the report.
 
+To try an actual folder, unzip the [six-frame Blender sample](https://github.com/yct8964-web/frame-ledger/releases/download/v1.0.0/frame-ledger-gate-sample.zip). Scan `interrupted` with `gate_####.png` and bounds 1001–1006, then scan `recovered` with the same settings.
+
 **In a terminal.** Clone the repository and use Node.js 22 or later. The CLI and web app share one inspection module. The example runs without packages, credentials or footage.
 
 ```sh
